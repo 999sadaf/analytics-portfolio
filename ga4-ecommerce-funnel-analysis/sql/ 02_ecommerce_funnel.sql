@@ -4,7 +4,7 @@
 --   -> 2,159 begin_checkout (47.59%) -> 1,115 purchase (51.64%)
 -- Purchase definition: a session counts as purchased if it has at least one 'purchase' event.
 --   purchase_sessions_with_revenue is a sensitivity check that also requires revenue > 0.
---   Purchase events with NULL/$0 revenue are examined separately in 03_purchase_data_audit.sql.
+--   Purchase events with NULL/$0 revenue are examined separately in 04_purchase_revenue_audit.sql.
 -- Limitation: steps are counted independently, so the funnel is not strictly sequential.
 --   The two integrity columns at the end show how many sessions skip a step.
 
