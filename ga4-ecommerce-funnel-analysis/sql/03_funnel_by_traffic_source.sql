@@ -1,7 +1,15 @@
--- Goal: Break down the 4-step e-commerce funnel and conversion rates by traffic source (Jan 2021)
--- Note: traffic_source.source captures first-touch (user acquisition) traffic source
+-- Goal: 4-step funnel and step-to-step rates by first-touch traffic source (Jan 2021)
+-- Question: do users first acquired through each source convert differently?
+-- traffic_source.source is FIRST-TOUCH (how the user was first acquired), not how this session arrived.
+-- Session definition: user_pseudo_id + ga_session_id (see 01).
+-- Purchase definition: any 'purchase' event, same as 02's purchase_sessions. Rates here are NOT yet
+--   revised for the revenue-based definition (planned follow-up; see 02 and 04).
+-- Volume filter: only sources with at least 1,000 sessions are shown. Rates for smaller sources are unstable.
+-- Known issues: placeholder values such as (direct) and (data deleted) appear. Review them before comparing.
+-- Reconciliation: without the volume filter, sources should sum to 118,380 sessions and 1,115 purchase sessions.
+--   If they don't, some session has events with different source values, and that needs checking.
 
--- Step 1: Extract session IDs, event names, and first-touch traffic source
+-- Step 1: One row per EVENT, with session ID, event name, and first-touch source
 WITH session_events AS (
   SELECT
     event_name,
@@ -28,7 +36,7 @@ session_count AS (
   GROUP BY traffic_source
 )
 
--- Step 3: Calculate step-to-step conversion rates ordered by traffic volume
+-- Step 3: Step-to-step rates, filtered to sources with enough volume, ordered by volume
 SELECT
   traffic_source,
   total_sessions,
@@ -40,4 +48,5 @@ SELECT
   SAFE_DIVIDE(begin_checkout_sessions, add_to_cart_sessions) * 100 AS begin_checkout_rate,
   SAFE_DIVIDE(purchase_sessions, begin_checkout_sessions) * 100 AS purchase_rate
 FROM session_count
+WHERE total_sessions >= 1000  -- volume filter runs after grouping, so it sits in the outer query
 ORDER BY total_sessions DESC;
