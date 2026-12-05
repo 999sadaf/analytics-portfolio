@@ -1,12 +1,14 @@
--- Goal: Show unique sessions at each funnel step, with step-to-step and cumulative rates (Jan 2021)
--- Session definition: user_pseudo_id + ga_session_id (0 of 1,210,147 events lacked a session ID; see 01 file)
--- Previous result (original query): 23,105 view_item -> 4,537 add_to_cart (19.64%)
---   -> 2,159 begin_checkout (47.59%) -> 1,115 purchase (51.64%)
--- Purchase definition: a session counts as purchased if it has at least one 'purchase' event.
---   purchase_sessions_with_revenue is a sensitivity check that also requires revenue > 0.
---   Purchase events with NULL/$0 revenue are examined separately in 04_purchase_revenue_audit.sql.
+-- Goal: Unique sessions at each funnel step, with step-to-step and cumulative rates (Jan 2021)
+-- Session definition: user_pseudo_id + ga_session_id (0 of 1,210,147 events lacked a session ID; see 01)
+-- Results (any purchase event):
+--   118,380 total sessions -> 23,105 view_item (19.52% of sessions)
+--   -> 4,537 add_to_cart (19.64% of view_item) -> 2,159 begin_checkout (47.59% of add_to_cart)
+--   -> 1,115 purchase (51.64% of begin_checkout)
+-- Revenue-based sensitivity: 845 purchase sessions with revenue > 0 (0.71% overall; 39.14% of begin_checkout)
+-- Purchase definition: a session is purchased if it has at least one 'purchase' event.
+--   purchase_sessions_with_revenue also requires revenue > 0. The 270 no-revenue sessions are examined in 04.
 -- Limitation: steps are counted independently, so the funnel is not strictly sequential.
---   The two integrity columns at the end show how many sessions skip a step.
+--   purchases_without_checkout = 0 and carts_without_view = 6 (0.13% of cart sessions).
 
 -- Step 1: One row per EVENT, with user ID, session ID, event name, and purchase revenue
 WITH session_events AS (
@@ -19,7 +21,7 @@ WITH session_events AS (
   WHERE _TABLE_SUFFIX BETWEEN '20210101' AND '20210131'
 ),
 
--- Step 2: Collapse to one row per SESSION, flagging which funnel steps it reached
+-- Step 2: One row per SESSION, flagging which funnel steps it reached
 sessions AS (
   SELECT
     user_pseudo_id,
