@@ -1,12 +1,14 @@
 -- Goal: Calculate total sessions, sessions with a purchase, and overall conversion rate (Jan 2021)
--- Result: 118,380 total sessions | 1,115 purchase sessions | 0.94% conversion rate
--- Validation: the result matches an independent count using CONCAT(user_pseudo_id, ga_session_id)
---             with COUNT(DISTINCT). 0 of 1,210,147 events lacked a ga_session_id (see Query 2).
+-- Result: 118,380 total sessions | 1,115 purchase sessions (any purchase event) | 0.94% conversion rate
+-- Revenue-based comparison: 845 purchase sessions with revenue > 0 | 0.71% (see 02 and 04)
+-- Validation: matches an independent count using CONCAT(user_pseudo_id, '_', ga_session_id) with COUNT(DISTINCT).
+--             0 of 1,210,147 events lacked a ga_session_id (see Query 2).
 -- Session definition: user_pseudo_id + ga_session_id (ga_session_id is a timestamp, so it is not unique on its own)
+-- Purchase definition: any event named 'purchase'. The stricter definition (revenue > 0) is in 04.
 
 -- Query 1: Overall session conversion rate
 
--- Step 1: Pull one row per EVENT with its user ID, session ID, and event name
+-- Step 1: One row per EVENT with user ID, session ID, and event name
 WITH session_events AS (
   SELECT
     user_pseudo_id,
@@ -16,7 +18,7 @@ WITH session_events AS (
   WHERE _TABLE_SUFFIX BETWEEN '20210101' AND '20210131'
 ),
 
--- Step 2: Collapse to one row per SESSION and flag whether it included a purchase event
+-- Step 2: One row per SESSION, flagging whether it included a purchase event
 sessions AS (
   SELECT
     user_pseudo_id,
