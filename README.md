@@ -12,7 +12,7 @@ Data and business analytics projects covering SQL, Tableau, Excel, and statistic
 |---|---------|-------|--------|---------|
 | 1 | [GA4 E-Commerce Funnel & Conversion Analysis]([https://github.com/999sadaf/analytics-portfolio/tree/main/ga4-ecommerce-funnel-analysis]) | BigQuery (SQL), Python | Analysis complete; statistical test and memo in progress | Session conversion, checkout funnel, traffic-source comparison, and revenue data audit on Google's public GA4 dataset |
 | 2 | [US Retail Profit & Discount Audit]((https://github.com/999sadaf/analytics-portfolio/tree/main/us-retail-profit-discount-audit)) | Excel, Tableau | Complete (Tableau Public link to be added) | Identified a -15.1% margin loss linked to heavy discounting and modeled a $47K profit recovery scenario across 9,994 orders |
-| 3 | [Customer Churn & Revenue Retention Analysis]() | Excel, PowerPoint | Analysis complete; Tableau dashboard in progress | Segmented 7,043 customers by contract type, tenure, and payment method to quantify $121K in monthly revenue at risk |
+| 3 | [Customer Churn & Revenue Retention Analysis](./projects/customer-churn-analysis) | Excel, PowerPoint | Analysis complete; Tableau dashboard in progress | Segmented 7,043 customers by contract type, tenure, and payment method to quantify $121K in monthly revenue at risk |
 
 ## In Progress
 
