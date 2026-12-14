@@ -2,8 +2,7 @@
 
 Data and business analytics projects covering SQL, Tableau, Excel, and statistical analysis. Each project includes its question, data, method, findings, and limitations, so the work can be reproduced and reviewed.
 
-**Contact:** Sadaf Munir · sadafmunir903@gmail.com · www.linkedin.com/in/sadaf-munir-7b9563255 · [[Tableau Public URL]](https://public.tableau.com/views/USRetailCommercialAuditRegionalProfitOptimization/ExecutiveSummary?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link) 
-
+**Contact:** Sadaf Munir · sadafmunir903@gmail.com · www.linkedin.com/in/sadaf-munir-7b9563255 
 ---
 
 ## Projects
