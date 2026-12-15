@@ -156,3 +156,33 @@ SELECT
   SUM(revenue) AS raw_revenue_usd,
   SUM(CASE WHEN row_num = 1 THEN revenue END) AS deduplicated_revenue_usd
 FROM ranked_events;
+
+
+-- ============================================================
+-- Query 5: How many purchase sessions contained more than one order?
+-- Result: 845 purchase sessions, 895 orders, 26 sessions (3.1%) with more than one order.
+-- Check: 819 single-order sessions + 76 orders in multi-order sessions = 895.
+-- ============================================================
+
+WITH purchase_events AS (
+  SELECT
+    user_pseudo_id,   -- the browser/device ID (part of the session ID)
+    (SELECT value.int_value FROM UNNEST(event_params) WHERE key = 'ga_session_id') AS ga_session_id,
+    TIMESTAMP_MICROS(event_timestamp) AS event_time,
+    ecommerce.transaction_id AS txn,               -- the order ID
+    ecommerce.purchase_revenue_in_usd AS revenue,  -- money from this purchase event
+    CONCAT(user_pseudo_id, '_', CAST((SELECT value.int_value FROM UNNEST(event_params) WHERE key = 'ga_session_id') AS STRING)) AS session_id
+  FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*`
+    -- the * reads every daily table (events_20210101, events_20210102, ...)
+  WHERE _TABLE_SUFFIX BETWEEN '20210101' AND '20210131'  -- January only, saves cost
+    AND event_name = 'purchase' AND COALESCE(ecommerce.purchase_revenue_in_usd, 0) > 0
+),
+
+per_session AS (
+  SELECT session_id, COUNT(DISTINCT txn) AS orders_in_session
+  from purchase_events
+  GROUP BY session_id
+)
+
+SELECT Count(DISTINCT session_id) AS total_session, SUM(orders_in_session) AS total_orders, COUNTIF(orders_in_session > 1) AS session_with_more_than_one_order
+FROM per_session;
