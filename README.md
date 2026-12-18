@@ -10,7 +10,7 @@ Data and business analytics projects covering SQL, Tableau, Excel, and statistic
 | # | Project | Tools | Status | Summary |
 |---|---------|-------|--------|---------|
 | 1 | [GA4 E-Commerce Funnel & Conversion Analysis](https://github.com/999sadaf/analytics-portfolio/tree/main/ga4-ecommerce-funnel-analysis) | BigQuery (SQL), Python | Analysis complete; statistical test and memo in progress | Session conversion, checkout funnel, traffic-source comparison, and revenue data audit on Google's public GA4 dataset |
-| 2 | [US Retail Profit & Discount Audit](https://github.com/999sadaf/analytics-portfolio/tree/main/us-retail-profit-discount-audit) | Tableau | Complete | Texas lost $25.7K at a -15.1% margin; four states hold 72% of state-level losses, linked to heavy discounting. $47K upper-bound recovery scenario on 9,994 order lines. [Live dashboard](YOUR_TABLEAU_PUBLIC_LINK) |
+| 2 | [US Retail Profit & Discount Audit](https://github.com/999sadaf/analytics-portfolio/tree/main/us-retail-profit-discount-audit) | Tableau | Complete | Texas lost $25.7K at a -15.1% margin; four states hold 72% of state-level losses, linked to heavy discounting. $47K upper-bound recovery scenario on 9,994 order lines. [Live dashboard](https://public.tableau.com/views/USRetailCommercialAuditRegionalProfitOptimization/ExecutiveSummary?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link) |
 | 3 | [Customer Churn & Revenue Retention Analysis](https://github.com/999sadaf/analytics-portfolio/tree/main/customer-churn-analysis) | Excel, PowerPoint | Analysis complete; Tableau dashboard in progress | Segmented 7,043 customers by contract type, tenure, and payment method to quantify $121K in monthly revenue at risk |
 
 ## In Progress
