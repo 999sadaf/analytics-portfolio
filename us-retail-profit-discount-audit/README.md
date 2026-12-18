@@ -5,7 +5,7 @@ An end-to-end Tableau analysis of where a US retailer loses money, and what the 
 **[View the interactive dashboard on Tableau Public] 
 (https://public.tableau.com:9443/views/USRetailCommercialAuditRegionalProfitOptimization/ExecutiveSummary?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link) **
 
-![State profit and loss map](images/01_state_map.png)
+![State profit and loss map](01_state_map.png)
 
 ## Business question
 Where does this retailer make and lose money, and what patterns sit behind the losses?
@@ -29,7 +29,7 @@ The workbook is a six-part Tableau story that moves from broad to specific.
 | 5 | Root-cause diagnostics | What do the losing states have in common? |
 | 6 | Conclusions and recommendations | What should be done first? |
 
-![Margin by discount band](images/04_discount_bands.png)
+![Margin by discount band](04_discount_bands.png)
 
 ## Texas recovery scenario
 A parameter-driven model on the diagnostic page. A slider sets a target margin, and the model calculates the profit improvement if Texas earned that margin on its current sales.
@@ -85,13 +85,12 @@ Tableau Public: calculated fields, parameters, sets, dashboards, story points an
 ## Repository contents
 ```
 us-retail-audit/
+  01_state_map.png
+  02_margin_by_year.png
+  03_loss_making_states.png
+  04_discount_bands.png
+  05_texas_scenario.png
   README.md
-  images/
-    01_state_map.png
-    02_margin_by_year.png
-    03_loss_making_states.png
-    04_discount_bands.png
-    05_texas_scenario.png
 ```
 
 ## Author
