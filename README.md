@@ -11,28 +11,24 @@ Data and business analytics projects covering SQL, Tableau, Excel, and statistic
 |---|---------|-------|--------|---------|
 | 1 | [GA4 E-Commerce Funnel & Conversion Analysis](./projects/ga4-ecommerce-funnel-analysis) | BigQuery (SQL), Python | Analysis complete; statistical test and memo in progress | Session conversion, checkout funnel, traffic-source comparison, and revenue data audit on Google's public GA4 dataset |
 | 2 | [US Retail Profit & Discount Audit](./projects/us-retail-profit-discount-audit) | Tableau | Complete | Texas lost $25.7K at a -15.1% margin; four states hold 72% of state-level losses, linked to heavy discounting. $47K upper-bound recovery scenario on 9,994 order lines. [Live dashboard](https://public.tableau.com/views/USRetailCommercialAuditRegionalProfitOptimization/ExecutiveSummary?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link) |
-| 3 | [Customer Churn & Revenue Retention Analysis](./projects/customer-churn-analysis) | Excel, PowerPoint | Analysis complete; Tableau dashboard in progress | Segmented 7,043 customers by contract type, tenure, and payment method to quantify $121K in monthly revenue at risk |
+| 3 | Customer Churn & Revenue Retention Analysis (coming soon) | Excel, PowerPoint | Analysis complete; Tableau dashboard in progress | Segmented 7,043 customers by contract type, tenure, and payment method to quantify $121K in monthly revenue at risk |
 
 ## In Progress
 
-- **`churn-dashboard`**: an interactive Tableau dashboard built on the churn analysis, with KPI cards, segment filters, and a retention-priority view
-- **`fraud-detection`**: anomaly detection on transaction data using SQL rules and statistical outlier methods
-- **`measurement`**: experiment design and measurement frameworks, including sample-size planning and A/B test evaluation
-- **`notes`**: written notes on SQL patterns, statistics, and lessons learned from each project
+- **GA4 funnel analysis:** two-proportion z-test with a 95% confidence interval, A/B test design (sample size and decision rule), and a non-technical memo
+- **Customer churn analysis:** Tableau dashboard (KPI cards, segment filters, retention-priority view), then upload to `projects/`
+- **`fraud-detection`:** anomaly detection on transaction data using SQL rules and statistical outlier methods
 
 ## Repository Structure
 
 ```
 analytics-portfolio/
 ├── README.md
-├── projects/
-│   ├── ga4-ecommerce-funnel-analysis/
-│   ├── us-retail-profit-discount-audit/
-│   ├── customer-churn-analysis/
-│   ├── measurement/              (in progress)
-│   ├── churn-dashboard/          (in progress)
-│   └── fraud-detection/          (in progress)
-└── notes/
+└── projects/
+    ├── ga4-ecommerce-funnel-analysis/
+    ├── us-retail-profit-discount-audit/
+    ├── customer-churn-analysis/     (coming soon)
+    └── fraud-detection/             (planned)
 ```
 
 Each project folder contains its own README with the question, data source, method, and findings, plus the code or files used to produce them.
