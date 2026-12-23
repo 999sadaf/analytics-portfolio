@@ -1,6 +1,9 @@
 -- 05_repeat_purchasers.sql
 -- Goal: among devices that made a revenue purchase in January 2021, how many bought again, and how quickly?
--- Device = user_pseudo_id (a browser or device, not a person; repeat rates are a lower bound).
+-- Device rule: a device is excluded if all or most of its orders fall within one session or one
+-- day, or if its transaction IDs are shared with another user. Applied to 8635951 (6 orders, 1 session,
+-- 0-day span, shared ID 594908). Devices 12545442 and 2095299 are kept pending timing checks.
+-- Repeat rate: 41 of 818 purchasing devices (5.0%). Sensitivity excluding all three heavy devices: 39 of 816 (4.8%).
 -- Orders = de-duplicated by user_pseudo_id + transaction ID (same rule as 04, Query 4).
 -- Purchase definition: event 'purchase' with revenue > 0, January 2021 only.
 -- Results: (fill in after running each query)
