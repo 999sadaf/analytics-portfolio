@@ -9,7 +9,8 @@
 -- Placeholder sources:
 --   <Other>        GA4 grouping for sources outside its top set. Kept for reconciliation, excluded from comparisons.
 --   (data deleted) Dataset obfuscation placeholder. Kept for reconciliation, excluded from comparisons.
---   (direct)       Missing source merged by COALESCE. Treated as one group; the share with a true NULL source is not separated here.
+--   (direct)  GA4's own label for direct visits. Checked in 04 (Query 6): no sessions had a missing source,
+--    so this group is not a catch-all for missing data.
 -- Results (revenue definition):
 --   google: 42,857 sessions | add-to-cart 17.52% | checkout 46.51% | purchase 40.03%
 --   shop.googlemerchandisestore.com: 8,927 sessions | add-to-cart 23.15% | checkout 52.48% | purchase 41.63%
