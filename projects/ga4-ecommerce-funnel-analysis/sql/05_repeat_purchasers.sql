@@ -1,0 +1,10 @@
+-- 05_repeat_purchasers.sql
+-- Goal: among devices that made a revenue purchase in January 2021, how many bought again, and how quickly?
+-- Device = user_pseudo_id (a browser or device, not a person; repeat rates are a lower bound).
+-- Orders = de-duplicated by user_pseudo_id + transaction ID (same rule as 04, Query 4).
+-- Purchase definition: event 'purchase' with revenue > 0, January 2021 only.
+-- Results: (fill in after running each query)
+--   Purchasing devices:                 ___
+--   Devices with 2+ orders:             ___
+--   Repeat rate:                        ___
+--   Median days between order 1 and 2:  ___
