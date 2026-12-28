@@ -23,8 +23,8 @@ An end-to-end SQL analysis of Google's public GA4 e-commerce sample dataset (`bi
 ga4-ecommerce-funnel-analysis/
 ├── README.md
 ├── docs/
-│   ├── metric_definitions.md
-│   └── ab_test_design.md          (in progress)
+│   ├── ab_test_design.md          (in progress)
+│   └── metric_definitions.md
 └── sql/
     ├── 01_overall_conversion_rate.sql
     ├── 02_ecommerce_funnel.sql
