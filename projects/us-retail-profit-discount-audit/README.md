@@ -2,8 +2,8 @@
 
 An end-to-end Tableau analysis of where a US retailer loses money, and what the data can and cannot say about why.
 
-**[View the interactive dashboard on Tableau Public] 
-(https://public.tableau.com:9443/views/USRetailCommercialAuditRegionalProfitOptimization/ExecutiveSummary?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link) **
+**View the interactive dashboard on Tableau Public**
+https://public.tableau.com:9443/views/USRetailCommercialAuditRegionalProfitOptimization/ExecutiveSummary?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link 
 
 ![State profit and loss map](01_state_map.png)
 
